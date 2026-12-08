@@ -1,7 +1,9 @@
+/// <reference types="vite/client" />
 import axios from 'axios'
 
-const apiBase = import.meta.env.VITE_API_URL
-  ? `${import.meta.env.VITE_API_URL.replace(/\/$/, '')}/api`
+const viteApiUrl = (import.meta as unknown as { env?: { VITE_API_URL?: string } }).env?.VITE_API_URL
+const apiBase = viteApiUrl
+  ? `${viteApiUrl.replace(/\/$/, '')}/api`
   : '/api'
 
 const api = axios.create({
